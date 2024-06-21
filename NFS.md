@@ -161,7 +161,10 @@ Podemos validar isso utilizando testes de velocidade:
 
 | Dispositivo | Teste | Resultado |
 | ----------- | ----- | --------- |
-| Windows| SpeedTest | <img width="200" alt="2024-06-21 16_05_29-Speedtest by Ookla - Teste de Velocidade de Conexão da Internet" src="https://github.com/alissone/nfs-server/assets/6274136/aea16ca0-c989-443b-8037-381b771921af"> |
+| Windows| SpeedTest | <img width="240" alt="2024-06-21 16_05_29-Speedtest by Ookla - Teste de Velocidade de Conexão da Internet" src="https://github.com/alissone/nfs-server/assets/6274136/aea16ca0-c989-443b-8037-381b771921af"> |
+| Mac| SpeedTest | <img width="240" alt="image" src="https://github.com/alissone/nfs-server/assets/6274136/1fb4f5a0-6d52-4c04-86ac-72fd4bde38d7"> |
+
+
 
 
 
