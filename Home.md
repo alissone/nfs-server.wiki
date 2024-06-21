@@ -116,3 +116,152 @@ A conexão foi bem sucedida e agora é possível visualizar o nosso arquivo de t
 Também é possível adicionar arquivos diretamente do cliente que aparecerão também nas outras máquinas conectadas.
 
 <img width="1600" src="https://github.com/alissone/nfs-server/assets/6274136/1fb86438-7678-49f5-bc63-128dcef2bd17">
+
+## Resultados
+
+Script utilizado para benchmark
+
+![image](https://github.com/alissone/nfs-server/assets/6274136/e8133bd8-3966-44dd-b750-3b49fb982252)
+
+<br>
+
+Resultados (tempo)
+
+| File | File Size | Transfer Speed | Transfer Time | Total Bytes Sent | Total Bytes Received |
+| --- | --- | --- | --- | --- | --- |
+| 1MB.dat | 1.05 MB | 1.63 MB/s | 0:00:00 | 1.05 MB | 35 B |
+| 10MB.dat | 10.49 MB | 3.88 MB/s | 0:00:02 | 10.49 MB | 35 B |
+| 50MB.dat | 52.43 MB | 5.11 MB/s | 0:00:09 | 52.44 MB | 35 B |
+| 100MB.dat | 104.86 MB | 5.15 MB/s | 0:00:19 | 104.88 MB | 35 B |
+| 1GB.dat | 1.05 GB | 6.01 MB/s | 0:02:46 | 1.05 GB | 35 B |
+
+<br>
+
+<details>
+<summary> Saida no terminal </summary>
+
+`sudo ./benchmark.sh`
+
+```
+sending incremental file list
+1MB.dat
+          1.05M 100%    1.63MB/s    0:00:00 (xfr#1, to-chk=0/1)
+
+Number of files: 1 (reg: 1)
+Number of created files: 0
+Number of deleted files: 0
+Number of regular files transferred: 1
+Total file size: 1.05M bytes
+Total transferred file size: 1.05M bytes
+Literal data: 1.05M bytes
+Matched data: 0 bytes
+File list size: 0
+File list generation time: 0.002 seconds
+File list transfer time: 0.000 seconds
+Total bytes sent: 1.05M
+Total bytes received: 35
+
+sent 1.05M bytes  received 35 bytes  699.31K bytes/sec
+total size is 1.05M  speedup is 1.00
+
+real	0m0.664s
+user	0m0.012s
+sys	0m0.033s
+sending incremental file list
+10MB.dat
+         10.49M 100%    3.88MB/s    0:00:02 (xfr#1, to-chk=0/1)
+
+Number of files: 1 (reg: 1)
+Number of created files: 1 (reg: 1)
+Number of deleted files: 0
+Number of regular files transferred: 1
+Total file size: 10.49M bytes
+Total transferred file size: 10.49M bytes
+Literal data: 10.49M bytes
+Matched data: 0 bytes
+File list size: 0
+File list generation time: 0.008 seconds
+File list transfer time: 0.000 seconds
+Total bytes sent: 10.49M
+Total bytes received: 35
+
+sent 10.49M bytes  received 35 bytes  3.00M bytes/sec
+total size is 10.49M  speedup is 1.00
+
+real	0m2.645s
+user	0m0.024s
+sys	0m0.112s
+sending incremental file list
+50MB.dat
+         52.43M 100%    5.11MB/s    0:00:09 (xfr#1, to-chk=0/1)
+
+Number of files: 1 (reg: 1)
+Number of created files: 1 (reg: 1)
+Number of deleted files: 0
+Number of regular files transferred: 1
+Total file size: 52.43M bytes
+Total transferred file size: 52.43M bytes
+Literal data: 52.43M bytes
+Matched data: 0 bytes
+File list size: 0
+File list generation time: 0.001 seconds
+File list transfer time: 0.000 seconds
+Total bytes sent: 52.44M
+Total bytes received: 35
+
+sent 52.44M bytes  received 35 bytes  4.99M bytes/sec
+total size is 52.43M  speedup is 1.00
+
+real	0m9.832s
+user	0m0.076s
+sys	0m0.463s
+sending incremental file list
+100MB.dat
+        104.86M 100%    5.15MB/s    0:00:19 (xfr#1, to-chk=0/1)
+
+Number of files: 1 (reg: 1)
+Number of created files: 1 (reg: 1)
+Number of deleted files: 0
+Number of regular files transferred: 1
+Total file size: 104.86M bytes
+Total transferred file size: 104.86M bytes
+Literal data: 104.86M bytes
+Matched data: 0 bytes
+File list size: 0
+File list generation time: 0.001 seconds
+File list transfer time: 0.000 seconds
+Total bytes sent: 104.88M
+Total bytes received: 35
+
+sent 104.88M bytes  received 35 bytes  5.38M bytes/sec
+total size is 104.86M  speedup is 1.00
+
+real	0m19.487s
+user	0m0.150s
+sys	0m0.932s
+sending incremental file list
+1GB.dat
+          1.05G 100%    6.01MB/s    0:02:46 (xfr#1, to-chk=0/1)
+
+Number of files: 1 (reg: 1)
+Number of created files: 1 (reg: 1)
+Number of deleted files: 0
+Number of regular files transferred: 1
+Total file size: 1.05G bytes
+Total transferred file size: 1.05G bytes
+Literal data: 1.05G bytes
+Matched data: 0 bytes
+File list size: 0
+File list generation time: 0.001 seconds
+File list transfer time: 0.000 seconds
+Total bytes sent: 1.05G
+Total bytes received: 35
+
+sent 1.05G bytes  received 35 bytes  6.30M bytes/sec
+total size is 1.05G  speedup is 1.00
+
+real	2m46.535s
+user	0m1.427s
+sys	0m9.610s
+```
+</details>
