@@ -155,7 +155,7 @@ Por nao existir `rsync` nativamente no Windows, testamos a velocidade de leitura
 
 <img width="525" alt="2024-06-21 15_52_23-95% complete" src="https://github.com/alissone/nfs-server/assets/6274136/2764469a-4035-4411-a6ca-f7b7cfbe3369">
 
-Note que neste caso, o limite de velocidade provavelmente esta no drive de destino do servidor NFS, e nao na conexao de rede.
+Note que neste caso, o limite de velocidade provavelmente esta no **drive** de destino do servidor NFS, e nao na conexao de rede ou no sistema operacional.
 
 Podemos validar isso utilizando testes de velocidade:
 
@@ -164,32 +164,35 @@ Para teste de upload/download, usamos o [SpeedTest](https://www.speedtest.net/pt
 Para teste de velocidade de leitura/escrita em disco, usamos o comando
 
 ```
-sudo fio --directory=/home/alisson/lib --name=seqread --ioengine=posixaio --rw=read --bs=4k --numjobs=1 --size=1g --iodepth=1 --runtime=30 --time_based --end_fsync=1 # @ 1
-sudo fio --directory=/home/alisson/lib --name=seqread --ioengine=posixaio --rw=read --bs=4k --numjobs=1 --size=1g --iodepth=1 --runtime=30 --time_based --end_fsync=1 # @ 4
+sudo fio --directory=/home/alisson/lib --name=seqread --ioengine=posixaio --rw=read --bs=4k --numjobs=1 --size=1g --iodepth=1 --runtime=30 --time_based --end_fsync=1
 ```
 
+*Trocamos `posixio` por `windowsio` no Windows
+*Os resultados `@1` e `@4` sao com `numjobs=1` e `numjobs=4`, respectivamente
 
+<br><br>
 
 | Dispositivo | Teste | Resultado |
 | ----------- | ----- | --------- |
 | Windows | SpeedTest | <img width="240" alt="2024-06-21 16_05_29-Speedtest by Ookla - Teste de Velocidade de Conexão da Internet" src="https://github.com/alissone/nfs-server/assets/6274136/aea16ca0-c989-443b-8037-381b771921af"> |
 | Mac | SpeedTest | <img width="240" alt="image" src="https://github.com/alissone/nfs-server/assets/6274136/1fb4f5a0-6d52-4c04-86ac-72fd4bde38d7"> |
-| Thinkpad | SpeedTest | <img width="240" alt="image" src="https://github.com/alissone/nfs-server/assets/6274136/528ff6eb-ab2c-434d-b179-08f7352ea18b"> |
-| Windows | Fio @ 1 MiB/s | 277 MiB/s|
-| Mac | Fio @ 1 MiB/s | 1003 MiB/s |
-| Thinkpad | Fio @ 1 MiB/s |  147 MiB/s | 
-| Windows | Fio @ 4 MiB/s | 1047 MiB/s |
-| Mac | Fio @ 4 MiB/s | 1311 MiB/s |
-| Thinkpad | Fio @ 4 MiB/s |  53 MiB/s | 
-| Windows | Fio @ 1 IOPS | 71,0k |
-| Mac | Fio @ 1 IOPS | 257k IOPS |
-| Thinkpad | Fio @ 1 IOPS | 37,7k IOPS | 
-| Windows | Fio @ 4 IOPS | 67,9k IOPS |
-| Mac | Fio @ 4 IOPS | 83,2k IOPS |
-| Thinkpad | Fio @ 4 IOPS | 13,9k IOPS | 
+| Linux | SpeedTest | <img width="240" alt="image" src="https://github.com/alissone/nfs-server/assets/6274136/528ff6eb-ab2c-434d-b179-08f7352ea18b"> |
+| Windows | Fio @ 1 - MiB/s | 1277 MiB/s|
+| Mac | Fio @ 1 - MiB/s | 1003 MiB/s |
+| Linux | Fio @ 1 - MiB/s |  147 MiB/s | 
+| Windows | Fio @ 4 - MiB/s | 2047 MiB/s |
+| Mac | Fio @ 4 - MiB/s | 1311 MiB/s |
+| Linux | Fio @ 4 - MiB/s |  53 MiB/s | 
+| Windows | Fio @ 1 - IOPS | 171,0k |
+| Mac | Fio @ 1 - IOPS | 257k IOPS |
+| Linux | Fio @ 1 - IOPS | 37,7k IOPS | 
+| Windows | Fio @ 4 - IOPS | 67,9k IOPS |
+| Mac | Fio @ 4 - IOPS | 83,2k IOPS |
+| Linux | Fio @ 4 - IOPS | 13,9k IOPS | 
 
+<br><br>
 
-## Resultados
+## Testes Propostos
 
 Script utilizado para benchmark com Linux → Mac OS
 
