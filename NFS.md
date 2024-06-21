@@ -157,6 +157,14 @@ Por nao existir `rsync` nativamente no Windows, testamos a velocidade de leitura
 
 Note que neste caso, o limite de velocidade provavelmente esta no drive de destino do servidor NFS, e nao na conexao de rede.
 
+Podemos validar isso utilizando testes de velocidade:
+
+| Dispositivo | Teste | Resultado |
+| ----------- | ----- | --------- |
+| Windows| SpeedTest | <img width="200" alt="2024-06-21 16_05_29-Speedtest by Ookla - Teste de Velocidade de Conexão da Internet" src="https://github.com/alissone/nfs-server/assets/6274136/aea16ca0-c989-443b-8037-381b771921af"> |
+
+
+
 ## Resultados
 
 Script utilizado para benchmark com Linux → Mac OS
