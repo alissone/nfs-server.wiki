@@ -65,19 +65,48 @@ Vamos corrigi-los no arquivo abaixo.
 
 <img width="512" src="https://github.com/alissone/nfs-server/assets/6274136/da5c27ed-4ff3-4254-9ce4-fb591b953b3d">
 
-revalidar 
+Validamos os exports novamente com `sudo exportfs -av` e `sudo exportfs -s` e reiniciamos o service com `sudo /etc/init.d/nfs-kernel-server restart`
+
 <img width="869" alt="image" src="https://github.com/alissone/nfs-server/assets/6274136/f20abde9-0d3f-4be2-b3ad-35da9a5d5668">
 
 
-testar arquivo
+
+Vamos criar um arquivo de testes no servidor
+
 <img width="512" src="https://github.com/alissone/nfs-server/assets/6274136/81752bec-efb6-4dd3-96f1-1f4c940c81b4">
 
 <img width="512" src="https://github.com/alissone/nfs-server/assets/6274136/7f9201fd-ae1a-41b3-8201-a44d21490b33">
 
 
-Conectar no mac
+Para conectar no cliente com Mac OS Ventura, utilize o comando `sudo mount -o vers=3,rw -o resvport -t nfs 192.168.200.131:/intranet /Volumes/intranet`
 <img width="512" src="https://github.com/alissone/nfs-server/assets/6274136/39cd7e76-cd93-4d10-a840-0437e3ef3738">
 
+
+Vamos analisar a sintaxe do comando utilizado:
+
+`sudo mount 192.168.200.131:/intranet /Volumes/intranet` → Monta um volume em um diretorio no linux (`sudo mount origem destino`)
+
+`-t nfs` → O argumento `-t` define o tipo de sistema de arquivos, no nosso caso `nfs`. De acordo com o manual:
+
+
+> **-t, --types fstype**
+> 
+> The argument following the -t is used to indicate the
+> filesystem type. The filesystem types which are currently
+> supported depend on the running kernel. See /proc/filesystems and /lib/modules/$(uname -r)/kernel/fs for a complete list of
+> the filesystems. The most common are ext2, ext3, ext4, xfs, btrfs, vfat, sysfs, proc, nfs and cifs.
+
+`-o vers=3,rw` → Utilizamos a versão 3 (ultima compativel com o cliente MacOS) com permissoes de leitura e escrita (`rw`)
+
+`-o resvport` → Utilizado no caso de o servidor não mostrar `Access Denied` nos logs mas o cliente mostrar `Operation Not Permitted`. De acordo com o manual:
+
+> **resvport**
+> 
+> Use a reserved socket port number. This is useful for mounting
+> servers that require clients to use a reserved port number on the
+> mistaken belief that this makes NFS more secure. (For the rare
+> case where the client has a trusted root account but untrustworthy users and the network cables are in secure areas this does
+> help, but for normal desktop clients this does not apply.)
 
 <img width="1680" alt="Screenshot 2024-06-21 at 11 39 13" src="https://github.com/alissone/nfs-server/assets/6274136/4b549b9a-8594-4c92-8953-7d596900f315">
 <img width="512" src="https://github.com/alissone/nfs-server/assets/6274136/1fb86438-7678-49f5-bc63-128dcef2bd17">
