@@ -12,7 +12,7 @@
 | Cliente Mac OS | Macbook Air M1 16Gb | 
 | | Mac OS Ventura 13.4.1 (22F82) | 
 | | Conexao Wifi 6 onboard (5Ghz band) | 
-| Cliente Windows | Ryzen 5900X, 128Gb RAM 3200Mhz, 3x RTX 3060 12Gb | 
+| Cliente Windows | Ryzen 5900X, 128Gb RAM 3200Mhz | 
 | | Conectado via Ugreen AX1800 Dual-Band Wireless Adapter (5Ghz band) | 
 
 <br>
