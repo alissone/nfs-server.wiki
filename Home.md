@@ -175,13 +175,18 @@ sudo fio --directory=/home/alisson/lib --name=seqread --ioengine=posixaio --rw=r
 | Windows | SpeedTest | <img width="240" alt="2024-06-21 16_05_29-Speedtest by Ookla - Teste de Velocidade de Conexão da Internet" src="https://github.com/alissone/nfs-server/assets/6274136/aea16ca0-c989-443b-8037-381b771921af"> |
 | Mac | SpeedTest | <img width="240" alt="image" src="https://github.com/alissone/nfs-server/assets/6274136/1fb4f5a0-6d52-4c04-86ac-72fd4bde38d7"> |
 | Thinkpad | SpeedTest | <img width="240" alt="image" src="https://github.com/alissone/nfs-server/assets/6274136/528ff6eb-ab2c-434d-b179-08f7352ea18b"> |
-| Windows | Fio @ 1| |
-| Mac | Fio @ 1| 1003 MiB/s (1052 MB/s) -  257k IOPS |
-| Thinkpad | Fio @ 1 |  147 MiB/s (154 MB/s) -  37,7k IOPS | 
-| Windows | Fio @ 4 | |
-| Mac | Fio @ 4 | 1311 MiB/s (1375 MB/s) -  83,2k IOPS |
-| Thinkpad | Fio @ 4 |  53 MiB/s (56 MB/s) -  13,9k IOPS | 
-
+| Windows | Fio @ 1 MiB/s | |
+| Mac | Fio @ 1 MiB/s | 1003 MiB/s |
+| Thinkpad | Fio @ 1 MiB/s |  147 MiB/s | 
+| Windows | Fio @ 4 MiB/s | |
+| Mac | Fio @ 4 MiB/s | 1311 MiB/s |
+| Thinkpad | Fio @ 4 MiB/s |  53 MiB/s | 
+| Windows | Fio @ 1 IOPS | |
+| Mac | Fio @ 1 IOPS | 257k IOPS |
+| Thinkpad | Fio @ 1 IOPS | 37,7k IOPS | 
+| Windows | Fio @ 4 IOPS | |
+| Mac | Fio @ 4 IOPS | 83,2k IOPS |
+| Thinkpad | Fio @ 4 IOPS | 13,9k IOPS | 
 
 
 ## Resultados
