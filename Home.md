@@ -103,10 +103,12 @@ Vamos analisar a sintaxe do comando utilizado:
 > **resvport**
 > 
 > Use a reserved socket port number. This is useful for mounting
-> servers that require clients to use a reserved port number on the
-> mistaken belief that this makes NFS more secure. (For the rare
-> case where the client has a trusted root account but untrustworthy users and the network cables are in secure areas this does
-> help, but for normal desktop clients this does not apply.)
+> servers that require clients to use a reserved port number
+
+A conexão foi bem sucedida e agora é possível visualizar o nosso arquivo de testes através do cliente.
 
 <img width="1680" alt="Screenshot 2024-06-21 at 11 39 13" src="https://github.com/alissone/nfs-server/assets/6274136/4b549b9a-8594-4c92-8953-7d596900f315">
+
+Também é possível adicionar arquivos diretamente do cliente que aparecerão também nas outras máquinas conectadas.
+
 <img width="512" src="https://github.com/alissone/nfs-server/assets/6274136/1fb86438-7678-49f5-bc63-128dcef2bd17">
