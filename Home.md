@@ -206,6 +206,7 @@ Resultados (tempo)
 | 50MB.dat | 52.43 MB | 5.11 MB/s | 0:00:09 | 52.44 MB | 35 B |
 | 100MB.dat | 104.86 MB | 5.15 MB/s | 0:00:19 | 104.88 MB | 35 B |
 | 1GB.dat | 1.05 GB | 6.01 MB/s | 0:02:46 | 1.05 GB | 35 B |
+| 10GB.dat | 10.09 GB | 6.77 MB/s | 0:21:03 | 10.09 GB | 35 B |
 
 <br>
 
