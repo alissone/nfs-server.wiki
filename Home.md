@@ -161,11 +161,13 @@ Podemos validar isso utilizando testes de velocidade:
 
 Para teste de upload/download, usamos o [SpeedTest](https://www.speedtest.net/pt)
 
-Para teste de velocidade de leitura/escrita em disco, usamos o comando:
+Para teste de velocidade de leitura/escrita em disco, usamos o comando
 
 ```
-sudo fio --directory=/Users/alisson/lib --name=seqread --ioengine=posixaio --rw=read --bs=4k --numjobs=1 --size=1g --iodepth=1 --runtime=30 --time_based --end_fsync=1
+sudo fio --directory=/home/alisson/lib --name=seqread --ioengine=posixaio --rw=read --bs=4k --numjobs=1 --size=1g --iodepth=1 --runtime=30 --time_based --end_fsync=1 # @ 1
+sudo fio --directory=/home/alisson/lib --name=seqread --ioengine=posixaio --rw=read --bs=4k --numjobs=1 --size=1g --iodepth=1 --runtime=30 --time_based --end_fsync=1 # @ 4
 ```
+
 
 
 | Dispositivo | Teste | Resultado |
@@ -173,9 +175,12 @@ sudo fio --directory=/Users/alisson/lib --name=seqread --ioengine=posixaio --rw=
 | Windows | SpeedTest | <img width="240" alt="2024-06-21 16_05_29-Speedtest by Ookla - Teste de Velocidade de Conexão da Internet" src="https://github.com/alissone/nfs-server/assets/6274136/aea16ca0-c989-443b-8037-381b771921af"> |
 | Mac | SpeedTest | <img width="240" alt="image" src="https://github.com/alissone/nfs-server/assets/6274136/1fb4f5a0-6d52-4c04-86ac-72fd4bde38d7"> |
 | Thinkpad | SpeedTest | <img width="240" alt="image" src="https://github.com/alissone/nfs-server/assets/6274136/528ff6eb-ab2c-434d-b179-08f7352ea18b"> |
-| Windows | Fio | |
-| Mac | Fio | 1003 MiB/s (1052 MB/s) -  257k IOPS |
-| Thinkpad | Fio |  147 MiB/s (154 MB/s) -  37,7k IOPS | 
+| Windows | Fio @ 1| |
+| Mac | Fio @ 1| 1003 MiB/s (1052 MB/s) -  257k IOPS |
+| Thinkpad | Fio @ 1 |  147 MiB/s (154 MB/s) -  37,7k IOPS | 
+| Windows | Fio @ 4 | |
+| Mac | Fio @ 4 | 1311 MiB/s (1375 MB/s) -  83,2k IOPS |
+| Thinkpad | Fio @ 4 |  53 MiB/s (56 MB/s) -  13,9k IOPS | 
 
 
 
