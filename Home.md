@@ -26,26 +26,32 @@ Vamos negar todas as permissões no arquivo `/etc/hosts.deny`:
 <img width="512" src="https://github.com/alissone/nfs-server/assets/6274136/7d233ce3-41d1-41bd-b9d0-6fe302823f64">
 
 E permitir alguns acessos no arquivo `/etc/hosts.allow`:
+
 <img width="512" src="https://github.com/alissone/nfs-server/assets/6274136/c0efbe50-364e-4859-89ac-b4448a95e74a">
 
 Obtivemos um status de falha ao reiniciar o service. Isso se deve a uma linha errada no arquivo `/etc/exports`
+
 <img width="512" src="https://github.com/alissone/nfs-server/assets/6274136/95243684-498a-4480-ba3f-522984605a6d">
 
 Corrigimos a linha em questão para remover o espaço desnecessário.
+
 <img width="512" src="https://github.com/alissone/nfs-server/assets/6274136/7f60ef7c-d0ab-495c-8624-3a9154a4dad5">
 
 Agora sim, o início do serviço foi bem sucedido.
+
 <img width="512" src="https://github.com/alissone/nfs-server/assets/6274136/34896a1e-4b98-48fb-b6a7-3c57262d4f84">
 
 Aqui, abrimos o status da rede para verificar qual o IP local da máquina em que estamos.
+
 <img width="512" src="https://github.com/alissone/nfs-server/assets/6274136/521aac61-8b77-4d9d-9c38-88c1c0222b89">
 
+Podemos também listar os pontos de montagem para ver se estão apontados para a pasta correta, usando `showmount -e` e `getfacl /intranet`
 
-listar pontos montagem
 <img width="512" src="https://github.com/alissone/nfs-server/assets/6274136/c3195b3c-66fc-4293-9bf5-6075c54b8e6c">
+
 <img width="1372" alt="image" src="https://github.com/alissone/nfs-server/assets/6274136/02565549-46ed-41ec-a3cd-36ae47a4152f">
 
-monitorar erros
+E podemos utilizar o comando `watch -n 1 tail /var/log/syslog` para monitorar tentativas de conectar-se.
 <img width="512" src="https://github.com/alissone/nfs-server/assets/6274136/d4736bca-50b2-4dd5-b933-2543dadb762a">
 
 modificar ip
