@@ -54,7 +54,9 @@ Podemos também listar os pontos de montagem para ver se estão apontados para a
 E podemos utilizar o comando `watch -n 1 tail /var/log/syslog` para monitorar tentativas de conectar-se.
 <img width="512" src="https://github.com/alissone/nfs-server/assets/6274136/d4736bca-50b2-4dd5-b933-2543dadb762a">
 
-modificar ip
+Podemos verificar que no cliente, os endereços de IP permitidos estão incorretos.
+
+Vamos corrigir eles no arquivo abaixo.
 <img width="512" src="https://github.com/alissone/nfs-server/assets/6274136/218242fe-3c7f-4d69-b00e-91b0579f231b">
 <img width="512" src="https://github.com/alissone/nfs-server/assets/6274136/da5c27ed-4ff3-4254-9ce4-fb591b953b3d">
 
