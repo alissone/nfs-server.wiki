@@ -5,18 +5,27 @@ TP-Link Archer EX220 (Wifi 6)
 
 #### Servidor
 Thinkpad T440 
+
 i5, 12Gb RAM 2400Mhz
+
 Instalacao limpa do Xubuntu 24.04 LTS em um SSD M.2 SATA de 16Gb
+
 Conexao via cabo Cat5
 
 #### Cliente Mac OS
 Macbook Air M1 16Gb
+
 Mac OS Ventura 13.4.1 (22F82)
+
 Conexao Wifi 6 nativa (banda 5Ghz)
 
+
 #### Cliente Windows
+
 Ryzen 5900X, 128Gb RAM 3200Mhz, 3x RTX 3060 12Gb
+
 Conexao via Ugreen AX1800 Dual-Band Wireless Adapter (banda 5Ghz)
+
 
 ## Instalando pacotes
 
