@@ -102,7 +102,7 @@ Vamos analisar a sintaxe do comando utilizado:
 
 `-o vers=3,rw` → Utilizamos a versão 3 (ultima compativel com o cliente MacOS) com permissoes de leitura e escrita (`rw`)
 
-`-o resvport` → Utilizado no caso de o servidor não mostrar `Access Denied` nos logs mas o cliente mostrar `Operation Not Permitted`. De acordo com o manual:
+`-o resvport` → Utilizado no [caso](https://superuser.com/questions/254339/how-to-mount-nfs-export-on-mac-os-x) de o servidor não mostrar `Access Denied` nos logs mas o cliente mostrar `Operation Not Permitted`. De acordo com o manual:
 
 > **resvport**
 > 
