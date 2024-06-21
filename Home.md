@@ -6,7 +6,7 @@
 | --- | --- | 
 | Roteador | TP-Link Archer EX220 (Wifi 6), firmware stock | 
 | Servidor | Thinkpad T440  i5, 12Gb RAM - Xubuntu 24.04 LTS (instalação limpa) | 
-| | Conectado via Cat5 cable, SSD SATA M.2 16Gb | 
+| | Conectado via Cat5, SSD SATA M.2 16Gb | 
 | Cliente Mac OS | Macbook Air M1 16Gb - Mac OS Ventura 13.4.1 | 
 | | Conexao Wifi 6 onboard (5Ghz), SSD onboard | 
 | Cliente Windows | Ryzen 5900X, 128Gb RAM - Windows 10 Pro 22H2  | 
