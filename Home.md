@@ -56,8 +56,13 @@ E podemos utilizar o comando `watch -n 1 tail /var/log/syslog` para monitorar te
 
 Podemos verificar que no cliente, os endereços de IP permitidos estão incorretos.
 
-Vamos corrigir eles no arquivo abaixo.
+<img width="773" alt="image" src="https://github.com/alissone/nfs-server/assets/6274136/00443e0c-dec5-466c-9d03-9b50657ee1cd">
+
+
+Vamos corrigi-los no arquivo abaixo.
+
 <img width="512" src="https://github.com/alissone/nfs-server/assets/6274136/218242fe-3c7f-4d69-b00e-91b0579f231b">
+
 <img width="512" src="https://github.com/alissone/nfs-server/assets/6274136/da5c27ed-4ff3-4254-9ce4-fb591b953b3d">
 
 revalidar 
