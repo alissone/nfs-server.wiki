@@ -2,20 +2,20 @@
 
 Primeiramente iremos instalar o NFS com o comando `sudo apt install nfs-kernel-server`
 
-<img width="512" src="https://github.com/alissone/nfs-server/assets/6274136/d4adbe97-dca6-429a-bc28-d34c0099b4e7">
+<img width="1600" src="https://github.com/alissone/nfs-server/assets/6274136/d4adbe97-dca6-429a-bc28-d34c0099b4e7">
 
 Depois disso, iremos criar a pasta onde iremos hospedar os arquivos que serão servidos.
-<img width="512" src="https://github.com/alissone/nfs-server/assets/6274136/51240dd8-b51c-4c32-aeb4-e0e40824dc92">
+<img width="1600" src="https://github.com/alissone/nfs-server/assets/6274136/51240dd8-b51c-4c32-aeb4-e0e40824dc92">
 
 Instale o editor de texto de sua preferência para modificar os arquivos de configuração.
 
-<img width="512" src="https://github.com/alissone/nfs-server/assets/6274136/76627c21-40f8-4b43-a733-7bb8a2d7b786">
+<img width="1600" src="https://github.com/alissone/nfs-server/assets/6274136/76627c21-40f8-4b43-a733-7bb8a2d7b786">
 
 ## Configurando o nfs
 
 Abra o arquivo `/etc/exports`:
 
-<img width="512" src="https://github.com/alissone/nfs-server/assets/6274136/deeb688d-af96-46d5-85cd-dbffa4938e4a">
+<img width="1600" src="https://github.com/alissone/nfs-server/assets/6274136/deeb688d-af96-46d5-85cd-dbffa4938e4a">
 
 Adicione sua pasta criada anteriormente no final do arquivo com as permissões
 
@@ -23,40 +23,40 @@ Adicione sua pasta criada anteriormente no final do arquivo com as permissões
 /intranet *(rw,sync,no_subtree_check,no_root_squash)
 ```
 
-<img width="512" src="https://github.com/alissone/nfs-server/assets/6274136/c4480160-2b20-41f8-92d9-f4cda745f8f5">
+<img width="1600" src="https://github.com/alissone/nfs-server/assets/6274136/c4480160-2b20-41f8-92d9-f4cda745f8f5">
 
 Vamos negar todas as permissões no arquivo `/etc/hosts.deny`:
 
-<img width="512" src="https://github.com/alissone/nfs-server/assets/6274136/7d233ce3-41d1-41bd-b9d0-6fe302823f64">
+<img width="1600" src="https://github.com/alissone/nfs-server/assets/6274136/7d233ce3-41d1-41bd-b9d0-6fe302823f64">
 
 E permitir alguns acessos no arquivo `/etc/hosts.allow`:
 
-<img width="512" src="https://github.com/alissone/nfs-server/assets/6274136/c0efbe50-364e-4859-89ac-b4448a95e74a">
+<img width="1600" src="https://github.com/alissone/nfs-server/assets/6274136/c0efbe50-364e-4859-89ac-b4448a95e74a">
 
 Obtivemos um status de falha ao reiniciar o service. Isso se deve a uma linha errada no arquivo `/etc/exports`
 
-<img width="512" src="https://github.com/alissone/nfs-server/assets/6274136/95243684-498a-4480-ba3f-522984605a6d">
+<img width="1600" src="https://github.com/alissone/nfs-server/assets/6274136/95243684-498a-4480-ba3f-522984605a6d">
 
 Corrigimos a linha em questão para remover o espaço desnecessário.
 
-<img width="512" src="https://github.com/alissone/nfs-server/assets/6274136/7f60ef7c-d0ab-495c-8624-3a9154a4dad5">
+<img width="1600" src="https://github.com/alissone/nfs-server/assets/6274136/7f60ef7c-d0ab-495c-8624-3a9154a4dad5">
 
 Agora sim, o início do serviço foi bem sucedido.
 
-<img width="512" src="https://github.com/alissone/nfs-server/assets/6274136/34896a1e-4b98-48fb-b6a7-3c57262d4f84">
+<img width="1600" src="https://github.com/alissone/nfs-server/assets/6274136/34896a1e-4b98-48fb-b6a7-3c57262d4f84">
 
 Aqui, abrimos o status da rede para verificar qual o IP local da máquina em que estamos.
 
-<img width="512" src="https://github.com/alissone/nfs-server/assets/6274136/521aac61-8b77-4d9d-9c38-88c1c0222b89">
+<img width="1600" src="https://github.com/alissone/nfs-server/assets/6274136/521aac61-8b77-4d9d-9c38-88c1c0222b89">
 
 Podemos também listar os pontos de montagem para ver se estão apontados para a pasta correta, usando `showmount -e` e `getfacl /intranet`
 
-<img width="512" src="https://github.com/alissone/nfs-server/assets/6274136/c3195b3c-66fc-4293-9bf5-6075c54b8e6c">
+<img width="1600" src="https://github.com/alissone/nfs-server/assets/6274136/c3195b3c-66fc-4293-9bf5-6075c54b8e6c">
 
 <img width="1372" alt="image" src="https://github.com/alissone/nfs-server/assets/6274136/02565549-46ed-41ec-a3cd-36ae47a4152f">
 
 E podemos utilizar o comando `watch -n 1 tail /var/log/syslog` para monitorar tentativas de conectar-se.
-<img width="512" src="https://github.com/alissone/nfs-server/assets/6274136/d4736bca-50b2-4dd5-b933-2543dadb762a">
+<img width="1600" src="https://github.com/alissone/nfs-server/assets/6274136/d4736bca-50b2-4dd5-b933-2543dadb762a">
 
 Podemos verificar que no cliente, os endereços de IP permitidos estão incorretos.
 
@@ -64,9 +64,9 @@ Podemos verificar que no cliente, os endereços de IP permitidos estão incorret
 
 Vamos corrigi-los no arquivo abaixo.
 
-<img width="512" src="https://github.com/alissone/nfs-server/assets/6274136/218242fe-3c7f-4d69-b00e-91b0579f231b">
+<img width="1600" src="https://github.com/alissone/nfs-server/assets/6274136/218242fe-3c7f-4d69-b00e-91b0579f231b">
 
-<img width="512" src="https://github.com/alissone/nfs-server/assets/6274136/da5c27ed-4ff3-4254-9ce4-fb591b953b3d">
+<img width="1600" src="https://github.com/alissone/nfs-server/assets/6274136/da5c27ed-4ff3-4254-9ce4-fb591b953b3d">
 
 Validamos os exports novamente com `sudo exportfs -av` e `sudo exportfs -s` e reiniciamos o service com `sudo /etc/init.d/nfs-kernel-server restart`
 
@@ -78,13 +78,13 @@ Vamos criar um arquivo de testes no servidor
 
 <img width="512" src="https://github.com/alissone/nfs-server/assets/6274136/81752bec-efb6-4dd3-96f1-1f4c940c81b4">
 
-<img width="512" src="https://github.com/alissone/nfs-server/assets/6274136/7f9201fd-ae1a-41b3-8201-a44d21490b33">
+<img width="1600" src="https://github.com/alissone/nfs-server/assets/6274136/7f9201fd-ae1a-41b3-8201-a44d21490b33">
 
 ## Conectando a um cliente com SO diferente
 
 Para conectar no cliente com Mac OS Ventura, utilize o comando `sudo mount -o vers=3,rw -o resvport -t nfs 192.168.200.131:/intranet /Volumes/intranet`
 
-<img width="512" src="https://github.com/alissone/nfs-server/assets/6274136/39cd7e76-cd93-4d10-a840-0437e3ef3738">
+<img width="1600" src="https://github.com/alissone/nfs-server/assets/6274136/39cd7e76-cd93-4d10-a840-0437e3ef3738">
 
 Vamos analisar a sintaxe do comando utilizado:
 
@@ -111,8 +111,8 @@ Vamos analisar a sintaxe do comando utilizado:
 
 A conexão foi bem sucedida e agora é possível visualizar o nosso arquivo de testes através do cliente.
 
-<img width="1680" alt="Screenshot 2024-06-21 at 11 39 13" src="https://github.com/alissone/nfs-server/assets/6274136/4b549b9a-8594-4c92-8953-7d596900f315">
+<img width="1600" alt="Screenshot 2024-06-21 at 11 39 13" src="https://github.com/alissone/nfs-server/assets/6274136/4b549b9a-8594-4c92-8953-7d596900f315">
 
 Também é possível adicionar arquivos diretamente do cliente que aparecerão também nas outras máquinas conectadas.
 
-<img width="512" src="https://github.com/alissone/nfs-server/assets/6274136/1fb86438-7678-49f5-bc63-128dcef2bd17">
+<img width="1600" src="https://github.com/alissone/nfs-server/assets/6274136/1fb86438-7678-49f5-bc63-128dcef2bd17">
