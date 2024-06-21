@@ -1,3 +1,5 @@
+## Instalando pacotes
+
 Primeiramente iremos instalar o NFS com o comando `sudo apt install nfs-kernel-server`
 
 <img width="512" src="https://github.com/alissone/nfs-server/assets/6274136/d4adbe97-dca6-429a-bc28-d34c0099b4e7">
@@ -8,6 +10,8 @@ Depois disso, iremos criar a pasta onde iremos hospedar os arquivos que serão s
 Instale o editor de texto de sua preferência para modificar os arquivos de configuração.
 
 <img width="512" src="https://github.com/alissone/nfs-server/assets/6274136/76627c21-40f8-4b43-a733-7bb8a2d7b786">
+
+## Configurando o nfs
 
 Abra o arquivo `/etc/exports`:
 
@@ -58,7 +62,6 @@ Podemos verificar que no cliente, os endereços de IP permitidos estão incorret
 
 <img width="773" alt="image" src="https://github.com/alissone/nfs-server/assets/6274136/00443e0c-dec5-466c-9d03-9b50657ee1cd">
 
-
 Vamos corrigi-los no arquivo abaixo.
 
 <img width="512" src="https://github.com/alissone/nfs-server/assets/6274136/218242fe-3c7f-4d69-b00e-91b0579f231b">
@@ -69,7 +72,7 @@ Validamos os exports novamente com `sudo exportfs -av` e `sudo exportfs -s` e re
 
 <img width="869" alt="image" src="https://github.com/alissone/nfs-server/assets/6274136/f20abde9-0d3f-4be2-b3ad-35da9a5d5668">
 
-
+## Testando o sistema de arquivos
 
 Vamos criar um arquivo de testes no servidor
 
@@ -77,10 +80,11 @@ Vamos criar um arquivo de testes no servidor
 
 <img width="512" src="https://github.com/alissone/nfs-server/assets/6274136/7f9201fd-ae1a-41b3-8201-a44d21490b33">
 
+## Conectando a um cliente com SO diferente
 
 Para conectar no cliente com Mac OS Ventura, utilize o comando `sudo mount -o vers=3,rw -o resvport -t nfs 192.168.200.131:/intranet /Volumes/intranet`
-<img width="512" src="https://github.com/alissone/nfs-server/assets/6274136/39cd7e76-cd93-4d10-a840-0437e3ef3738">
 
+<img width="512" src="https://github.com/alissone/nfs-server/assets/6274136/39cd7e76-cd93-4d10-a840-0437e3ef3738">
 
 Vamos analisar a sintaxe do comando utilizado:
 
