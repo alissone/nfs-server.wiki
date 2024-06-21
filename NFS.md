@@ -99,7 +99,7 @@ Vamos criar um arquivo de testes no servidor
 
 <img width="1600" src="https://github.com/alissone/nfs-server/assets/6274136/7f9201fd-ae1a-41b3-8201-a44d21490b33">
 
-## Conectando a um cliente com SO diferente
+## Conectando a um cliente com Mac OS
 
 Para conectar no cliente com Mac OS Ventura, utilize o comando `sudo mount -o vers=3,rw -o resvport -t nfs 192.168.200.131:/intranet /Volumes/intranet`
 
@@ -136,9 +136,24 @@ Também é possível adicionar arquivos diretamente do cliente que aparecerão t
 
 <img width="1600" src="https://github.com/alissone/nfs-server/assets/6274136/1fb86438-7678-49f5-bc63-128dcef2bd17">
 
+## Conectando a um cliente com Windows 10
+
+No Menu iniciar, pesquise por "Turn Windows features on or off"
+
+<img width="265" alt="2024-06-21 15_21_20-C__Windows_system32_cmd exe" src="https://github.com/alissone/nfs-server/assets/6274136/0fb66b7a-1aaf-4da4-ba99-de1c15b7a711">
+
+Selecione "Servies for NFS" e habilite "Client for NFS"
+
+<img width="347" alt="2024-06-21 15_22_31-Windows Features" src="https://github.com/alissone/nfs-server/assets/6274136/c8ec2186-8da7-4f53-9dae-64546341517b">
+
+Depois, conecte no seu servidor com o comando `mount -o "nolock,sec=sys" {ip}:/{pasta} {unidade}:`
+
+<img width="449" alt="2024-06-21 15_21_02-C__Windows_system32_cmd exe" src="https://github.com/alissone/nfs-server/assets/6274136/a71a1e77-9e8f-42be-abcb-ab638405d6a8">
+
+
 ## Resultados
 
-Script utilizado para benchmark
+Script utilizado para benchmark com Linux → Mac OS
 
 ![image](https://github.com/alissone/nfs-server/assets/6274136/e8133bd8-3966-44dd-b750-3b49fb982252)
 
