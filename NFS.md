@@ -4,16 +4,13 @@
 
 | Dispositivo | Specs | 
 | --- | --- | 
-| Roteador | TP-Link Archer EX220 (Wifi 6) | 
-| Servidor | Thinkpad T440 | 
-| | i5, 12Gb RAM 2400Mhz | 
-| | Xubuntu 24.04 LTS (instalacao limpa) num SSD SATA M.2 16Gb | 
-| | Conectado via Cat5 cable | 
-| Cliente Mac OS | Macbook Air M1 16Gb | 
-| | Mac OS Ventura 13.4.1 (22F82) | 
-| | Conexao Wifi 6 onboard (5Ghz band) | 
-| Cliente Windows | Ryzen 5900X, 128Gb RAM 3200Mhz | 
-| | Conectado via Ugreen AX1800 Dual-Band Wireless Adapter (5Ghz band) | 
+| Roteador | TP-Link Archer EX220 (Wifi 6), firmware stock | 
+| Servidor | Thinkpad T440  i5, 12Gb RAM - Xubuntu 24.04 LTS (instalação limpa) | 
+| | Conectado via Cat5 cable, SSD SATA M.2 16Gb | 
+| Cliente Mac OS | Macbook Air M1 16Gb - Mac OS Ventura 13.4.1 | 
+| | Conexao Wifi 6 onboard (5Ghz), SSD onboard | 
+| Cliente Windows | Ryzen 5900X, 128Gb RAM - Windows 10 Pro 22H2  | 
+| | Conectado via Ugreen AX1800 Dual-Band Wireless Adapter (5Ghz), NVME 1.0Tb PCIe 3 | 
 
 <br>
 
@@ -140,16 +137,25 @@ Também é possível adicionar arquivos diretamente do cliente que aparecerão t
 
 No Menu iniciar, pesquise por "Turn Windows features on or off"
 
-<img width="265" alt="2024-06-21 15_21_20-C__Windows_system32_cmd exe" src="https://github.com/alissone/nfs-server/assets/6274136/0fb66b7a-1aaf-4da4-ba99-de1c15b7a711">
+<img width="525" alt="2024-06-21 15_21_20-C__Windows_system32_cmd exe" src="https://github.com/alissone/nfs-server/assets/6274136/0fb66b7a-1aaf-4da4-ba99-de1c15b7a711">
 
 Selecione "Servies for NFS" e habilite "Client for NFS"
 
-<img width="347" alt="2024-06-21 15_22_31-Windows Features" src="https://github.com/alissone/nfs-server/assets/6274136/c8ec2186-8da7-4f53-9dae-64546341517b">
+<img width="525" alt="2024-06-21 15_22_31-Windows Features" src="https://github.com/alissone/nfs-server/assets/6274136/c8ec2186-8da7-4f53-9dae-64546341517b">
 
 Depois, conecte no seu servidor com o comando `mount -o "nolock,sec=sys" {ip}:/{pasta} {unidade}:`
 
-<img width="449" alt="2024-06-21 15_21_02-C__Windows_system32_cmd exe" src="https://github.com/alissone/nfs-server/assets/6274136/a71a1e77-9e8f-42be-abcb-ab638405d6a8">
+<img width="525" alt="2024-06-21 15_21_02-C__Windows_system32_cmd exe" src="https://github.com/alissone/nfs-server/assets/6274136/a71a1e77-9e8f-42be-abcb-ab638405d6a8">
 
+O dispositivo aparecera no Windows Explorer
+
+<img width="525" alt="2024-06-21 15_51_45-Linux" src="https://github.com/alissone/nfs-server/assets/6274136/264d48c6-d2e7-4e2c-8276-2d32856a2354">
+
+Por nao existir `rsync` nativamente no Windows, testamos a velocidade de leitura no Windows Explorer, que ficou entre 6 MB/s e 7 MB/s em todos os arquivos testados
+
+<img width="525" alt="2024-06-21 15_52_23-95% complete" src="https://github.com/alissone/nfs-server/assets/6274136/2764469a-4035-4411-a6ca-f7b7cfbe3369">
+
+Note que neste caso, o limite de velocidade provavelmente esta no drive de destino do servidor NFS, e nao na conexao de rede.
 
 ## Resultados
 
