@@ -92,7 +92,7 @@ Validamos os exports novamente com `sudo exportfs -av` e `sudo exportfs -s` e re
 
 Vamos criar um arquivo de testes no servidor
 
-<img width="512" src="https://github.com/alissone/nfs-server/assets/6274136/81752bec-efb6-4dd3-96f1-1f4c940c81b4">
+<img width="1600" src="https://github.com/alissone/nfs-server/assets/6274136/81752bec-efb6-4dd3-96f1-1f4c940c81b4">
 
 <img width="1600" src="https://github.com/alissone/nfs-server/assets/6274136/7f9201fd-ae1a-41b3-8201-a44d21490b33">
 
