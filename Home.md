@@ -27,7 +27,7 @@ Instale o editor de texto de sua preferência para modificar os arquivos de conf
 
 <img width="1600" src="https://github.com/alissone/nfs-server/assets/6274136/76627c21-40f8-4b43-a733-7bb8a2d7b786">
 
-## Configurando o nfs
+## Configurando o NFS
 
 Abra o arquivo `/etc/exports`:
 
